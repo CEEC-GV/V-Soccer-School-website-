@@ -53,7 +53,7 @@ npm run og-image   # redraw assets/og-image.jpg (the link-sharing picture)
 - Use another port with `PORT=5000 npm start` (in PowerShell: `$env:PORT=5000; npm start`).
 - The terminal also prints a link for your phone on the same Wi-Fi.
 - Pages have real addresses, so always open the site through `npm start` or `npm run preview`, not by double-clicking a file.
-- The build downloads the photos as WebP into `dist/assets/photos/` (cached in `.cache/`). Set `PHOTO_DOWNLOAD=0` to skip that; photos then load from Pexels.
+- Photos are the school's own, stored in `assets/photos/` as WebP at three widths (480, 960, 1400). The build lists them in `srcset`; photos given as Pexels links are still downloaded as WebP into `dist/assets/photos/` (cached in `.cache/`; `PHOTO_DOWNLOAD=0` skips that).
 
 ---
 
@@ -204,7 +204,7 @@ All content lives in **`src/js/config/site.config.js`**.
 | School phone number and CallMeBot key | Script Properties of the Google Apps Script |
 | Batch days and times (current values are samples) | `GROUNDS[].sessions` |
 | Home page video | `HERO_VIDEO.src` (desktop) and `HERO_VIDEO.mobileSrc` (smaller file for phones) |
-| Photos | `PHOTOS` (put your own files in `assets/`) |
+| Photos | `PHOTOS` (files in `assets/photos/` as `<name>-480/-960/-1400.webp`) |
 | Programmes, coach, partners, FAQ | the matching section |
 | Colours and fonts (Bebas Neue + Poppins) | `src/styles/tokens.css` |
 | Page titles and descriptions for Google | `src/js/config/seo.config.js` |
@@ -292,6 +292,6 @@ v-soccer-school/
 
 ## Credits
 
-- Photos: free licence from [Pexels](https://www.pexels.com) (no attribution required; photographers are listed in `PHOTOS` in site.config.js).
+- Photos: V Soccer School's own. Home page video: free licence from [Pexels](https://www.pexels.com).
 - Home video: "Aerial Video of a Football Match" by Vitaliy Haiduk on Pexels.
 - Fonts: Bebas Neue and Poppins (SIL Open Font License, `assets/fonts/OFL-LICENSE.txt`), self-hosted.

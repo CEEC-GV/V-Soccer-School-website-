@@ -64,7 +64,7 @@ export const privacyPage = {
         <li><b>WhatsApp:</b> if you choose to message us on WhatsApp, that conversation happens in WhatsApp under <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp's privacy policy</a>. Requests may also be forwarded to the school's WhatsApp so a coach sees them quickly.</li>
         <li><b>Your own device:</b> a copy of what you send is kept in your browser's local storage so you can see, edit or cancel it under My requests. It stays on that device; clearing your browser data removes it.</li>
       </ul>
-      <p>Some photos and the home page video are loaded from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, which receives your IP address as part of delivering them.</p>
+      <p>The home page video is loaded from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, which receives your IP address as part of delivering it.</p>
 
       <h2>How long we keep it</h2>
       <p>We keep trial and contact details only as long as we need them to arrange sessions and answer you, then delete them.</p>
@@ -102,7 +102,7 @@ export const termsPage = {
       <p>Please give accurate details. You can edit or cancel a request from My requests on the device you used, or by contacting us.</p>
 
       <h2>Photos and content</h2>
-      <p>Text, logo and design on this site belong to ${escapeHtml(BRAND.name)}. Stock photos and video are used under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels licence</a>. If we photograph sessions for the website, we ask parents first.</p>
+      <p>Text, logo and design on this site belong to ${escapeHtml(BRAND.name)}. Photos are our own, taken at our sessions and tournaments; if we photograph sessions for the website, we ask parents first. The home page video is stock footage used under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels licence</a>.</p>
 
       <h2>Links to other sites</h2>
       <p>Links to WhatsApp, Google Maps, partners and other sites open services we don't control. Their own terms apply there.</p>

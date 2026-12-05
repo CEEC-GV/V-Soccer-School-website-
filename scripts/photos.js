@@ -20,6 +20,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const CACHE_DIR = path.join(ROOT, ".cache/photos");
 const WIDTHS = [480, 960, 1600];
+const LOCAL_WIDTHS = [480, 960, 1400];   // sizes of our own photos in assets/photos/
 
 /* ---------------------------------------------------------------------------
    Read the PHOTOS table without running the browser code
@@ -60,14 +61,22 @@ async function download(url) {
    Run: returns the PHOTO_FILES table for the bundle
    ------------------------------------------------------------------------ */
 async function buildPhotos(outputDir) {
-  if (process.env.PHOTO_DOWNLOAD === "0") return {};
   const photos = readPhotoTable();
   const files = {};
   fs.mkdirSync(CACHE_DIR, { recursive: true });
   fs.mkdirSync(outputDir, { recursive: true });
 
   await Promise.all(Object.entries(photos).map(async ([key, photo]) => {
-    if (!sourceUrl(photo.src, 100)) return;
+    // Our own photos: assets/photos/<name>-1400.webp, already made at every size in LOCAL_WIDTHS
+    // (resize them before adding). assets/ is copied to dist as it is, so the build only lists them.
+    const local = /^\/assets\/photos\/(.+)-1400\.webp$/.exec(photo.src);
+    if (local) {
+      const missing = LOCAL_WIDTHS.filter((w) => !fs.existsSync(path.join(ROOT, "assets/photos", `${local[1]}-${w}.webp`)));
+      if (missing.length) console.warn(`⚠  Photo "${key}" is missing sizes ${missing.join(", ")}; it will load at one size.`);
+      else files[key] = { name: local[1], widths: LOCAL_WIDTHS, ext: "webp" };
+      return;
+    }
+    if (process.env.PHOTO_DOWNLOAD === "0" || !sourceUrl(photo.src, 100)) return;
     const name = slugFromAlt(photo.alt);
     try {
       let ext = null;
