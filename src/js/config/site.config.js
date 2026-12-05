@@ -65,22 +65,37 @@ export const WHATSAPP_DELIVERY = {
 };
 
 /* ---------------------------------------------------------------------------
-   Photos (free Pexels licence, all taken in India)
-   To use your own photo, change `src` to a file path such as "/assets/varthur.jpg".
-   `ratio` is the photo's shape; `focus` is which part to keep when cropping.
+   Photos (our own, from V Soccer School sessions and tournaments)
+   Files live in assets/photos/ as <name>-480.webp, -960.webp and -1400.webp;
+   `src` points at the 1400 one and the build adds the smaller sizes.
+   To add a photo, make those three sizes and add a line here (one line each).
+   `ratio` is the frame's shape; `focus` is which part to keep when cropping.
    ------------------------------------------------------------------------ */
-const pexels = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`;
-
 export const PHOTOS = {
-  practice: { src: pexels(19822993), alt: "Player practising on an outdoor pitch in Imphal, Manipur",                  credit: "Longjam Remson",  ratio: "3/2",  focus: "center" },
-  turf:    { src: pexels(14427657), alt: "Footballers competing for the ball on a green pitch",                        credit: "Jidev Mohan",     ratio: "3/2",  focus: "center" },
-  imphal:  { src: pexels(19822992), alt: "Players battling for the ball during a match in Imphal, Manipur",            credit: "Longjam Remson",  ratio: "2/3",  focus: "center 40%" },
-  teen:    { src: pexels(30158894), alt: "Teenage player in a red jersey beside the goalpost",                         credit: "Mohd Atir",       ratio: "2/3",  focus: "center 30%" },
-  control: { src: pexels(18798601), alt: "Player controlling the ball during a game in Kuttanad, Kerala",              credit: "Ravi Roshan",     ratio: "2/3",  focus: "center 60%" },
-  balance: { src: pexels(18798600), alt: "Player balancing the ball on his foot in Kuttanad, Kerala",                  credit: "Ravi Roshan",     ratio: "3/4",  focus: "center 60%" },
-  strike:  { src: pexels(9786378),  alt: "Player striking the ball into the air in Dehradun",                         credit: "Rishab Bhandari", ratio: "4/5",  focus: "center" },
-  header:  { src: pexels(3154902),  alt: "Young player balancing a football on his head on a grass field",            credit: "Yogendra Singh",  ratio: "2/3",  focus: "center 30%" },
-  kitup:   { src: pexels(1928176),  alt: "Player in training kit lacing his boots at a football ground",               credit: "Balljinder Singh", ratio: "2/3", focus: "center 35%" },
+  practice:   { src: "/assets/photos/coaches-leading-training-line-sunny-turf-1400.webp", alt: "Coaches leading a line of young players through a ball drill on a sunny turf", credit: "V Soccer School", ratio: "16/9", focus: "center 55%" },
+  turf:       { src: "/assets/photos/squad-team-photo-with-coaches-white-kit-1400.webp", alt: "Squad team photo with the coaching staff, players in white and maroon kit", credit: "V Soccer School", ratio: "16/9", focus: "center" },
+  imphal:     { src: "/assets/photos/coach-briefing-players-red-kit-big-turf-1400.webp", alt: "Coach briefing players in red kit on a full-size turf pitch", credit: "V Soccer School", ratio: "3/4", focus: "center 30%" },
+  teen:       { src: "/assets/photos/coach-leading-squad-stretch-tournament-1400.webp", alt: "Coach leading the squad through a stretch before a tournament match", credit: "V Soccer School", ratio: "4/3", focus: "center 60%" },
+  control:    { src: "/assets/photos/young-players-chasing-ball-training-match-1400.webp", alt: "Young players in training bibs chasing the ball in a small-sided game", credit: "V Soccer School", ratio: "3/4", focus: "center 45%" },
+  balance:    { src: "/assets/photos/coaches-guiding-youngest-players-match-day-1400.webp", alt: "Coaches giving instructions to the youngest players on match day", credit: "V Soccer School", ratio: "3/4", focus: "center 45%" },
+  strike:     { src: "/assets/photos/young-player-dribbling-ball-forward-1400.webp", alt: "Young player in an orange bib dribbling the ball forward", credit: "V Soccer School", ratio: "3/4", focus: "center 45%" },
+  header:     { src: "/assets/photos/head-coach-talking-to-young-players-1400.webp", alt: "Coach crouching to talk to a group of young players", credit: "V Soccer School", ratio: "3/4", focus: "35% 40%" },
+  kitup:      { src: "/assets/photos/coaching-team-tournament-banner-1400.webp", alt: "The coaching team in front of the V Soccer School tournament banner", credit: "V Soccer School", ratio: "16/9", focus: "center 45%" },
+  teamorange: { src: "/assets/photos/squad-team-photo-with-coaches-orange-kit-1400.webp", alt: "Squad team photo with the coaching staff on a grass pitch", credit: "V Soccer School", ratio: "16/9", focus: "center" },
+  sunset:     { src: "/assets/photos/coach-addressing-players-at-sunset-1400.webp", alt: "Coach talking to a line of young players at sunset", credit: "V Soccer School", ratio: "16/9", focus: "center 60%" },
+  coaches:    { src: "/assets/photos/coaches-walking-across-pitch-1400.webp", alt: "Three coaches walking across the pitch at a tournament", credit: "V Soccer School", ratio: "16/9", focus: "center 50%" },
+  lowhuddle:  { src: "/assets/photos/team-huddle-low-angle-turf-1400.webp", alt: "Players gathered around the coach on a turf pitch", credit: "V Soccer School", ratio: "3/4", focus: "center 42%" },
+  trophy:     { src: "/assets/photos/tournament-winners-medals-trophy-1400.webp", alt: "Young players with medals and a trophy at the V Soccer School tournament", credit: "V Soccer School", ratio: "3/4", focus: "center 55%" },
+  warmup:     { src: "/assets/photos/coach-directing-warm-up-before-match-1400.webp", alt: "Coach directing players during a warm-up before a match", credit: "V Soccer School", ratio: "3/4", focus: "center 40%" },
+  kneel:      { src: "/assets/photos/coach-kneeling-with-young-players-1400.webp", alt: "Coach kneeling to speak with young players in training bibs", credit: "V Soccer School", ratio: "3/4", focus: "center 50%" },
+  talk:       { src: "/assets/photos/coach-explaining-drill-to-young-players-1400.webp", alt: "Coach explaining a drill to young players, ball at his feet", credit: "V Soccer School", ratio: "3/4", focus: "center 55%" },
+  listen:     { src: "/assets/photos/young-players-listening-to-coach-1400.webp", alt: "Young players listening closely to the coach", credit: "V Soccer School", ratio: "3/4", focus: "center 50%" },
+  crouch:     { src: "/assets/photos/coach-crouching-in-player-huddle-1400.webp", alt: "Coach crouching in the middle of a player huddle", credit: "V Soccer School", ratio: "3/4", focus: "center 55%" },
+  nightdrill: { src: "/assets/photos/evening-passing-drill-under-lights-1400.webp", alt: "Players running a passing drill under floodlights", credit: "V Soccer School", ratio: "3/4", focus: "center 30%" },
+  nightball:  { src: "/assets/photos/coach-showing-ball-control-evening-1400.webp", alt: "Coach showing ball control during an evening session", credit: "V Soccer School", ratio: "3/4", focus: "center 35%" },
+  nighttalk:  { src: "/assets/photos/players-seated-for-team-talk-evening-1400.webp", alt: "Players seated on the turf for a team talk in the evening", credit: "V Soccer School", ratio: "3/4", focus: "center 55%" },
+  medal:      { src: "/assets/photos/medal-presentation-young-player-1400.webp", alt: "Coach presenting a medal to a young player", credit: "V Soccer School", ratio: "3/4", focus: "center 55%" },
+  evening:    { src: "/assets/photos/evening-training-session-turf-1400.webp", alt: "Players training on the turf in the evening", credit: "V Soccer School", ratio: "3/4", focus: "center 20%" },
 };
 
 /* ---------------------------------------------------------------------------
@@ -102,15 +117,30 @@ export const HERO_VIDEO = {
    Gallery (order shown on the Gallery screen; `category` drives the filters)
    ------------------------------------------------------------------------ */
 export const GALLERY = [
-  { photo: "imphal",  category: "Match day", caption: "Match play" },
-  { photo: "teen",    category: "Players",   caption: "Youth group goalmouth drill" },
-  { photo: "practice", category: "Training", caption: "Individual ball work" },
-  { photo: "control", category: "Training",  caption: "First touch under pressure" },
-  { photo: "turf",    category: "Match day", caption: "Winning the ball back" },
-  { photo: "header",  category: "Players",   caption: "Ball mastery: head juggling" },
-  { photo: "strike",  category: "Training",  caption: "Striking through the ball" },
-  { photo: "balance", category: "Training",  caption: "Close control work" },
-  { photo: "kitup",   category: "Players",   caption: "Boots on, ready to train" },
+  { photo: "teamorange", category: "Tournaments", caption: "Squad photo with the coaching staff" },
+  { photo: "trophy",     category: "Tournaments", caption: "Tournament winners" },
+  { photo: "practice",   category: "Training", caption: "Lining up for ball work" },
+  { photo: "header",     category: "Training", caption: "Instructions in the huddle" },
+  { photo: "control",    category: "Training", caption: "Small-sided game" },
+  { photo: "teen",       category: "Tournaments", caption: "Stretching before kick-off" },
+  { photo: "strike",     category: "Training", caption: "Driving forward with the ball" },
+  { photo: "sunset",     category: "Training", caption: "End-of-session talk at sunset" },
+  { photo: "warmup",     category: "Match day", caption: "Warm-up before the match" },
+  { photo: "balance",    category: "Match day", caption: "Team talk for our youngest players" },
+  { photo: "kitup",      category: "Coaches", caption: "The coaching team" },
+  { photo: "nighttalk",  category: "Training", caption: "Team talk under the lights" },
+  { photo: "imphal",     category: "Training", caption: "Briefing before a drill" },
+  { photo: "medal",      category: "Tournaments", caption: "Medal presentation" },
+  { photo: "nightdrill", category: "Training", caption: "Passing drill under the lights" },
+  { photo: "coaches",    category: "Coaches", caption: "Coaches on the touchline" },
+  { photo: "turf",       category: "Tournaments", caption: "Squad photo in the white kit" },
+  { photo: "kneel",      category: "Training", caption: "Down at the players' level" },
+  { photo: "nightball",  category: "Training", caption: "Ball-control demonstration" },
+  { photo: "lowhuddle",  category: "Training", caption: "Gathering for the next drill" },
+  { photo: "talk",       category: "Training", caption: "Explaining the next drill" },
+  { photo: "listen",     category: "Training", caption: "All ears" },
+  { photo: "crouch",     category: "Training", caption: "Huddle before small-sided games" },
+  { photo: "evening",    category: "Training", caption: "Evening session" },
 ];
 
 /* ---------------------------------------------------------------------------
