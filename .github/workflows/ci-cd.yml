@@ -53,7 +53,7 @@ jobs:
       # Headless Chromium pre-renders every page; cached between runs
       - name: Cache Playwright browser
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -68,7 +68,7 @@ jobs:
 
       # Downloaded photos are cached too, so they aren't fetched on every run
       - name: Cache photos
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/photos
           key: photos-${{ hashFiles('src/js/config/site.config.js') }}
@@ -76,7 +76,7 @@ jobs:
 
       # Blog posts already downloaded from BlogSpeed; only new or edited posts are fetched again
       - name: Cache blog posts
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/blog
           key: blog-${{ github.run_id }}
